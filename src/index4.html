@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vaaradhi Farms – Shop All</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      li {
+        list-style: none;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      a:hover {
+        color: #ff8404;
+      }
+      .announcement-bar {
+        height: 38px;
+        background-color: #ff8404;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 64px;
+        border-bottom: 1px solid #eee;
+        background-color: #ffffff;
+        gap: 40px;
+      }
+
+      .logo img {
+        height: 70px;
+        width: 160px;
+      }
+      .nav-menu {
+        display: flex;
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 500;
+        flex: 1;
+        justify-content: center;
+      }
+
+      .nav-item:hover .dropdown-menu {
+        display: flex;
+      }
+
+      .nav-item {
+        position: relative;
+        align-items: center;
+      }
+
+      .nav-item {
+        position: relative;
+        align-items: center;
+      }
+
+      .dropdown-trigger {
+        cursor: pointer;
+        padding: 4px 0;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .dropdown-trigger:hover {
+        color: #ff8404;
+      }
+
+      .dropdown-trigger .dropdown-icon {
+        font-size: 12px;
+        color: #666;
+      }
+
+      .nav-item:hover .dropdown-trigger .dropdown-icon {
+        color: #ff8404;
+      }
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 220px;
+        background-color: #ffffff;
+        border: 1px solid #eee;
+        display: none;
+        flex-direction: column;
+        padding: 10px 0;
+      }
+
+      .dropdown-menu a {
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: #f8f8f8;
+        color: #ff8404;
+        padding-left: 24px;
+      }
+
+      .nav-item:hover .dropdown-menu {
+        display: flex;
+      }
+      .shopall-label {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 20px;
+      }
+      .breadcrumb {
+        padding: 16px 64px;
+        font-size: 13px;
+        color: #777;
+      }
+
+      .header-icons {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .search-icon,
+      .profile-icon,
+      .cart-icon {
+        position: relative;
+        cursor: pointer;
+        font-size: 20px;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: #ff8404;
+        color: #fff;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .breadcrumb {
+        padding: 16px 64px;
+        font-weight: 400;
+        font-size: 16px;
+        color: #483520;
+      }
+
+      .home-label {
+        color: #ff8404;
+      }
+
+      .page-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 40px;
+        padding: 20px 0;
+        max-width: 1400px;
+        padding: 0 70px;
+      }
+
+      .filter-sidebar {
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid #eee;
+        padding-right: 20px;
+        height: fit-content;
+        position: sticky;
+        top: 20px;
+      }
+
+      .filter-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding: 8px 12px;
+        border: 1px solid #e6e6e6;
+        border-radius: 10px;
+        background-color: #ffffff;
+      }
+
+      .filter-icon {
+        font-size: 16px;
+        color: #ff8404;
+        display: inline-block;
+      }
+
+      .filter-section {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 28px;
+        gap: 8px;
+      }
+
+      .filter-section h4 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .footer-logo {
+        grid-column: 1 / -1;
+        justify-content: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        width: 100%;
+        padding-bottom: 30px;
+      }
+
+      .footer-logo img {
+        width: 160px;
+        height: 70px;
+      }
+
+      .filter-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #555;
+        cursor: pointer;
+        padding: 4px 0;
+      }
+
+      .filter-option:hover {
+        color: #ff8404;
+      }
+
+      .filter-option input[type="checkbox"] {
+        cursor: pointer;
+        width: 16px;
+        height: 16px;
+      }
+
+      .price-range {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .price-slider-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .price-slider-track {
+        position: relative;
+        width: 100%;
+        height: 4px;
+        background-color: #e0e0e0;
+        border-radius: 2px;
+        margin: 15px 0 5px 0;
+      }
+
+      .price-slider-handle {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background-color: #ffffff;
+        border: 3px solid #ff8404;
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%) translateX(-50%);
+        cursor: grab;
+      }
+
+      .price-display {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        color: #555;
+      }
+
+      .price-input-small {
+        width: 70px;
+        padding: 6px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 12px;
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+      }
+
+      .price-input-small:focus {
+        outline: none;
+        border-color: #ff8404;
+      }
+
+      .price-range input {
+        flex: 1;
+        min-width: 80px;
+        padding: 6px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 12px;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .price-range input:focus {
+        outline: none;
+        border-color: #ff8404;
+      }
+
+      .product-header {
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        margin-bottom: 30px;
+        gap: 20px;
+      }
+
+      .product-header h1 {
+        font-size: 22px;
+        font-weight: 600;
+        flex: 1;
+      }
+
+      .sort-select {
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 13px;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        background-color: #ffffff;
+      }
+
+      .sort-select:hover,
+      .sort-select:focus {
+        outline: none;
+        border-color: #ff8404;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px 30px;
+        grid-auto-rows: auto;
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid #f0f0f0;
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .product-card:hover {
+        border-color: #ff8404;
+      }
+
+      .product-image {
+        position: relative;
+        margin-bottom: 8px;
+        overflow: hidden;
+        border-radius: 6px;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      .product-badge {
+        position: absolute;
+        background-color: #ff8404;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 3px;
+      }
+
+      .product-save {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50px;
+        padding: 0 5px 5px 5px;
+        background-color: #55854a;
+        text-align: center;
+        border-radius: 0 0 0 4px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: #ffffff;
+        border: none;
+        cursor: pointer;
+      }
+
+      .product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+      }
+
+      .product-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+        line-height: 1.4;
+      }
+
+      .product-rating {
+        font-size: 12px;
+        color: #ffce47;
+        font-weight: 500;
+      }
+
+      .product-rating i {
+        color: #ffce47;
+        margin-right: 2px;
+      }
+
+      .product-rating .rating-text {
+        font-size: 11px;
+        color: #666;
+        margin-left: 4px;
+      }
+
+      .product-weight {
+        font-size: 12px;
+        color: #777;
+      }
+
+      .product-price {
+        font-size: 16px;
+        font-weight: 700;
+        color: #333;
+        margin-top: 6px;
+      }
+
+      .add-to-cart {
+        background-color: #3b2a1f;
+        color: #ffffff;
+        border: none;
+        padding: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+
+      .add-to-cart:hover {
+        background-color: #ff8404;
+      }
+
+      .footer {
+        background-color: #ff8404;
+        padding: 20px;
+        color: #ffffff;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .logo span {
+        color: #000;
+        font-weight: bold;
+        font-size: 20px;
+      }
+
+      .copyright {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #fff;
+      }
+
+      .footer-links h4 {
+        font-size: 16px;
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+
+      .footer-links ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .footer-links li {
+        font-size: 14px;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+
+      .footer-links li:hover {
+        opacity: 0.8;
+      }
+
+      .footer-links {
+        justify-self: center;
+      }
+
+      .footer-bottom {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="announcement-bar">SANKRANTI SPECIAL - TRADITIONAL ARISELU</div>
+
+    <header class="header">
+      <div class="logo">
+        <img
+          src="https://vaaradhifarms.com/cdn/shop/files/VF_logo_final-02.png?v=1737443815&width=320"
+        />
+      </div>
+      <nav class="nav-menu">
+        <a href="#">Home</a>
+
+        <div class="nav-item">
+          <span class="dropdown-trigger"
+            >View Collections <i class="fas fa-chevron-down dropdown-icon"></i
+          ></span>
+
+          <ul class="dropdown-menu">
+            <li>Honey</li>
+            <li>Ghee</li>
+            <li href="#">Pickles</li>
+            <li href="#">Sweets & Snacks</li>
+            <li href="#">Spices</li>
+          </ul>
+        </div>
+        <a href="#">Shop All</a>
+        <a href="#">FAQ</a>
+        <a href="#">Track Order</a>
+        <a href="#">Contact Us</a>
+      </nav>
+      <div class="header-icons">
+        <div class="search-icon" title="Search">
+          <i class="fas fa-magnifying-glass"></i>
+        </div>
+        <div class="profile-icon" title="Account">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="cart-icon" title="Shopping Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </div>
+      </div>
+    </header>
+    <h1 class="shopall-label">Shop All</h1>
+
+    <div class="breadcrumb">
+      <span class="home-label">Home</span> / Shop All
+    </div>
+
+    <main class="page-layout">
+      <div class="filter-sidebar">
+        <div class="filter-title">
+          <i class="fas fa-filter filter-icon" aria-hidden="true"></i>Filter
+        </div>
+
+        <div class="filter-section">
+          <h4>Availability</h4>
+          <div class="filter-option"><input type="checkbox" /> In Stock</div>
+          <div class="filter-option">
+            <input type="checkbox" /> Out of Stock
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h4>Price</h4>
+          <div class="price-slider-container">
+            <div class="price-slider-track">
+              <div class="price-slider-fill" id="priceSliderFill"></div>
+              <div
+                class="price-slider-handle"
+                id="priceHandleMin"
+                data-type="min"
+              ></div>
+              <div
+                class="price-slider-handle"
+                id="priceHandleMax"
+                data-type="max"
+              ></div>
+            </div>
+            <div class="price-display">
+              <span style="font-size: 11px; color: #666">₹</span>
+              <input
+                type="number"
+                class="price-input-small"
+                id="priceMin"
+                value="0"
+                min="0"
+                max="1531"
+              />
+              <span style="font-size: 11px; color: #666">to</span>
+              <input
+                type="number"
+                class="price-input-small"
+                id="priceMax"
+                value="1531"
+                min="0"
+                max="1531"
+              />
+              <span style="font-size: 11px; color: #666">₹</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h4>Collection</h4>
+          <div class="filter-option"><input type="checkbox" /> Honey</div>
+          <div class="filter-option"><input type="checkbox" /> Ghee</div>
+          <div class="filter-option"><input type="checkbox" /> Pickles</div>
+          <div class="filter-option"><input type="checkbox" /> Spices</div>
+        </div>
+      </div>
+
+      <section>
+        <div class="product-header">
+          <select class="sort-select">
+            <option selected>Best Selling</option>
+            <option>Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest</option>
+          </select>
+        </div>
+
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img
+                src="assets/NaturalHoney.webp"
+                alt="Farm Fresh Raw Natural Honey"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Farm Fresh Raw Natural Honey</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.8</span>
+              </div>
+              <div class="product-weight">1000 gms</div>
+              <div class="product-price">Rs. 899.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/WildRawHoney.webp" alt="Wild Raw Forest Honey" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Wild Raw Forest Honey</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.7</span>
+              </div>
+              <div class="product-weight">1 kg</div>
+              <div class="product-price">Rs. 999.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">New</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Ghee.webp" alt="Organic Ghee" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Pure Organic A2 Cow Ghee</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.5</span>
+              </div>
+              <div class="product-weight">500 gms</div>
+              <div class="product-price">Rs. 1,099.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Turmeric.webp" alt="Mango Pickle" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Traditional Mango Pickle</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.9</span>
+              </div>
+              <div class="product-weight">500 gms</div>
+              <div class="product-price">Rs. 249.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Sale</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/NaturalHoney.webp" alt="Mixed Spices Pack" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Authentic Mixed Spices Blend</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.2</span>
+              </div>
+              <div class="product-weight">250 gms</div>
+              <div class="product-price">Rs. 189.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/WildRawHoney.webp" alt="Turmeric Powder" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Pure Turmeric Powder (Haldi)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.6</span>
+              </div>
+              <div class="product-weight">200 gms</div>
+              <div class="product-price">Rs. 149.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Ghee.webp" alt="Cashew Sweets" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">
+                Homemade Kaju Katli (Cashew Sweets)
+              </div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.4</span>
+              </div>
+              <div class="product-weight">500 gms</div>
+              <div class="product-price">Rs. 749.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Turmeric.webp" alt="Black Sesame Seeds" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Black Sesame Seeds (Til)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.8</span>
+              </div>
+              <div class="product-weight">200 gms</div>
+              <div class="product-price">Rs. 199.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/NaturalHoney.webp" alt="Cumin Seeds" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Organic Cumin Seeds</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.3</span>
+              </div>
+              <div class="product-weight">250 gms</div>
+              <div class="product-price">Rs. 179.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Sale</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/WildRawHoney.webp" alt="Jaggery" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Organic Whole Jaggery (Gur)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.1</span>
+              </div>
+              <div class="product-weight">1 kg</div>
+              <div class="product-price">Rs. 349.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Ghee.webp" alt="Black Cumin" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Black Cumin Seeds (Nigella)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.5</span>
+              </div>
+              <div class="product-weight">200 gms</div>
+              <div class="product-price">Rs. 229.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img
+                src="assets/NaturalHoney.webp"
+                alt="Farm Fresh Raw Natural Honey"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Farm Fresh Raw Natural Honey</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.8</span>
+              </div>
+              <div class="product-weight">1000 gms</div>
+              <div class="product-price">Rs. 899.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/WildRawHoney.webp" alt="Wild Raw Forest Honey" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Wild Raw Forest Honey</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.7</span>
+              </div>
+              <div class="product-weight">1 kg</div>
+              <div class="product-price">Rs. 999.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">New</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Ghee.webp" alt="Organic Ghee" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Pure Organic A2 Cow Ghee</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.5</span>
+              </div>
+              <div class="product-weight">500 gms</div>
+              <div class="product-price">Rs. 1,099.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Turmeric.webp" alt="Mango Pickle" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Traditional Mango Pickle</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.9</span>
+              </div>
+              <div class="product-weight">500 gms</div>
+              <div class="product-price">Rs. 249.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Sale</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/NaturalHoney.webp" alt="Mixed Spices Pack" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Authentic Mixed Spices Blend</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.2</span>
+              </div>
+              <div class="product-weight">250 gms</div>
+              <div class="product-price">Rs. 189.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/WildRawHoney.webp" alt="Turmeric Powder" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Pure Turmeric Powder (Haldi)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.6</span>
+              </div>
+              <div class="product-weight">200 gms</div>
+              <div class="product-price">Rs. 149.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Ghee.webp" alt="Cashew Sweets" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">
+                Homemade Kaju Katli (Cashew Sweets)
+              </div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.4</span>
+              </div>
+              <div class="product-weight">500 gms</div>
+              <div class="product-price">Rs. 749.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Turmeric.webp" alt="Black Sesame Seeds" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Black Sesame Seeds (Til)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.8</span>
+              </div>
+              <div class="product-weight">200 gms</div>
+              <div class="product-price">Rs. 199.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/NaturalHoney.webp" alt="Cumin Seeds" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Organic Cumin Seeds</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.3</span>
+              </div>
+              <div class="product-weight">250 gms</div>
+              <div class="product-price">Rs. 179.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Sale</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/WildRawHoney.webp" alt="Jaggery" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Organic Whole Jaggery (Gur)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.1</span>
+              </div>
+              <div class="product-weight">1 kg</div>
+              <div class="product-price">Rs. 349.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Ghee.webp" alt="Black Cumin" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Black Cumin Seeds (Nigella)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.5</span>
+              </div>
+              <div class="product-weight">200 gms</div>
+              <div class="product-price">Rs. 229.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img
+                src="assets/NaturalHoney.webp"
+                alt="Farm Fresh Raw Natural Honey"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Farm Fresh Raw Natural Honey</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.8</span>
+              </div>
+              <div class="product-weight">1000 gms</div>
+              <div class="product-price">Rs. 899.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/WildRawHoney.webp" alt="Wild Raw Forest Honey" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Wild Raw Forest Honey</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.7</span>
+              </div>
+              <div class="product-weight">1 kg</div>
+              <div class="product-price">Rs. 999.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">New</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Ghee.webp" alt="Organic Ghee" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Pure Organic A2 Cow Ghee</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.5</span>
+              </div>
+              <div class="product-weight">500 gms</div>
+              <div class="product-price">Rs. 1,099.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Turmeric.webp" alt="Mango Pickle" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Traditional Mango Pickle</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.9</span>
+              </div>
+              <div class="product-weight">500 gms</div>
+              <div class="product-price">Rs. 249.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Sale</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/NaturalHoney.webp" alt="Mixed Spices Pack" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Authentic Mixed Spices Blend</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.2</span>
+              </div>
+              <div class="product-weight">250 gms</div>
+              <div class="product-price">Rs. 189.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/WildRawHoney.webp" alt="Turmeric Powder" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Pure Turmeric Powder (Haldi)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.6</span>
+              </div>
+              <div class="product-weight">200 gms</div>
+              <div class="product-price">Rs. 149.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Ghee.webp" alt="Cashew Sweets" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">
+                Homemade Kaju Katli (Cashew Sweets)
+              </div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.4</span>
+              </div>
+              <div class="product-weight">500 gms</div>
+              <div class="product-price">Rs. 749.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Top Selling</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/Turmeric.webp" alt="Black Sesame Seeds" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Black Sesame Seeds (Til)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i
+                ><span class="rating-text">4.8</span>
+              </div>
+              <div class="product-weight">200 gms</div>
+              <div class="product-price">Rs. 199.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/NaturalHoney.webp" alt="Cumin Seeds" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Organic Cumin Seeds</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.3</span>
+              </div>
+              <div class="product-weight">250 gms</div>
+              <div class="product-price">Rs. 179.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <span class="product-badge">Sale</span>
+              <button class="product-save" title="Save to Wishlist">
+                Save
+              </button>
+              <img src="assets/WildRawHoney.webp" alt="Jaggery" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">Organic Whole Jaggery (Gur)</div>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i><span class="rating-text">4.1</span>
+              </div>
+              <div class="product-weight">1 kg</div>
+              <div class="product-price">Rs. 349.00</div>
+            </div>
+            <button class="add-to-cart">Add to Cart</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <img
+            src="https://vaaradhifarms.com/cdn/shop/files/VF_logo_final-02.png?v=1737443815&width=320"
+          />
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li>Home</li>
+            <li>View Collections</li>
+            <li>Shop All</li>
+            <li>FAQ</li>
+            <li>Track Your Order</li>
+            <li>Contact Us</li>
+            <li>More With Us</li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Customer Care</h4>
+          <ul>
+            <li>FAQ</li>
+            <li>Shipping Policy</li>
+            <li>Refund Policy</li>
+            <li>Cancellation Policy</li>
+            <li>Privacy Policy</li>
+            <li>Terms of Service</li>
+            <li>Contact Information</li>
+            <li>Farm Fresh Natural Honey Certificate</li>
+            <li>FSSAI License Certificate</li>
+          </ul>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="copyright">
+            Copyright © 2025 Vaaradhi Farms<br />
+            Powered by Vaaradhi Farms
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
